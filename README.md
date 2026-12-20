@@ -1,6 +1,6 @@
 # Collection Scoring
 
-Путь В, классический ML. Сотрудник взыскания банка использует вероятность выхода клиента из просрочки в следующем месяце для сегментации портфеля и расстановки приоритетов.
+Путь В, классический ML. Модель предсказывает выход кредита в просрочку более 30 дней. Сотрудник взыскания банка использует вероятность выхода клиента из просрочки в следующем месяце для сегментации портфеля и расстановки приоритетов.
 
 ## Архитектура
 
@@ -14,7 +14,7 @@ StandardScaler и LogisticRegression сравниваются с CatBoost на C
 
 ## Установка и запуск
 
-Linux или WSL2, Python 3.12 с venv, Git, OpenSSL, Docker Compose v2+, желательно 16 ГБ памяти. Если в Ubuntu отсутствует ensurepip, создайте окружение через `python3 -m venv --without-pip .venv` и установите pip внутри него через `.venv/bin/python` с [get-pip.py](https://bootstrap.pypa.io/get-pip.py). Стандартный запуск после получения доступа
+Linux или WSL2, Python 3.12 с venv, Git, OpenSSL, Docker Compose v2+, желательно 16 ГБ памяти. Стандартный запуск после получения доступа
 
 ```bash
 git clone https://github.com/VadimKornilin/collection-scoring.git
@@ -49,7 +49,7 @@ docker compose exec airflow-scheduler airflow dags trigger collection_scoring
 bash switch.sh champion
 ```
 
-Для отдельного запуска без Airflow и без переменной MLFLOW_TRACKING_URI выполните `python -m pipeline.run`. Отчёт появится в state, локальный Registry в mlruns. Команда `python -m pipeline.run --dummy` должна вернуть ненулевой код. Оценка включает [15 случаев](eval/v1.jsonl). При замене CSV пересоздайте их через `python -m pipeline.make_eval` и зафиксируйте изменения в Git.
+Для отдельного запуска без Airflow и без переменной MLFLOW_TRACKING_URI выполните `python -m pipeline.run`. Отчёт появится в state, локальный Registry в mlruns. Команда `python -m pipeline.run --dummy` должна вернуть ненулевой код. Оценка включает [15 случаев](eval/v1.jsonl). 
 
 ## API
 
@@ -92,7 +92,5 @@ bash switch.sh champion
 | DAG отсутствует | Проверить `docker compose exec airflow-scheduler airflow dags list-import-errors` |
 | 503 | Проверить алиас в MLflow, повторить `bash switch.sh champion` |
 | 422 или 413 | Проверить 12 полей по Swagger и лимит 4096 байт |
-
-Изменение статуса не доказывает погашения долга или эффекта взыскания. Стенд предназначен для доверенной локальной среды. Сохраните .env и тома при перезапуске.
 
 [Паспорт проекта](project_passport.md)
