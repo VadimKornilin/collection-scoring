@@ -1,0 +1,15 @@
+initial|prepare|success
+initial|train|success
+initial|evaluate|success
+initial|validate|success
+initial|publish|success
+blocked|prepare|success
+blocked|train|success
+blocked|evaluate|success
+blocked|validate|failed
+blocked|publish|upstream_failed
+repeat|prepare|success
+repeat|train|success
+repeat|evaluate|success
+repeat|validate|success
+repeat|publish|success

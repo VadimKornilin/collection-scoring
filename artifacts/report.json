@@ -1,0 +1,420 @@
+{
+  "winner": "candidate",
+  "selected": "candidate",
+  "reports": {
+    "baseline": {
+      "run": "24be61de45b542a7a7397b0b33c91b9f",
+      "validation": {
+        "auc": 0.8840355816908779,
+        "gini": 0.7680711633817559,
+        "ap": 0.4570153156320351,
+        "precision": 0.52,
+        "recall": 0.7761194029850746,
+        "f1": 0.6227544910179641,
+        "matrix": [
+          [
+            551,
+            48
+          ],
+          [
+            15,
+            52
+          ]
+        ],
+        "threshold": 0.3359797098998588
+      },
+      "test": {
+        "auc": 0.9250741285226622,
+        "gini": 0.8501482570453245,
+        "ap": 0.5996283134121325,
+        "precision": 0.5714285714285714,
+        "recall": 0.7761194029850746,
+        "f1": 0.6582278481012658,
+        "matrix": [
+          [
+            560,
+            39
+          ],
+          [
+            15,
+            52
+          ]
+        ],
+        "threshold": 0.3359797098998588
+      },
+      "errors": [
+        {
+          "sample_id": 8033,
+          "credit_limit": 50000,
+          "current_delinquency": 2,
+          "max_delinquency": 2,
+          "months_in_delinquency": 4,
+          "current_bill_amount": 51631,
+          "mean_bill_amount": 48510.2,
+          "bill_amount_change": 751,
+          "last_payment_amount": 5160,
+          "mean_payment_amount": 2684.2,
+          "months_without_payment": 1,
+          "credit_utilization": 1.03262,
+          "payment_to_credit_limit": 0.1032,
+          "target": 1,
+          "probability": 0.0006042518165490551,
+          "prediction": 0
+        },
+        {
+          "sample_id": 8633,
+          "credit_limit": 100000,
+          "current_delinquency": 3,
+          "max_delinquency": 3,
+          "months_in_delinquency": 2,
+          "current_bill_amount": 8031,
+          "mean_bill_amount": 4598.4,
+          "bill_amount_change": 2241,
+          "last_payment_amount": 0,
+          "mean_payment_amount": 542.4,
+          "months_without_payment": 4,
+          "credit_utilization": 0.08031,
+          "payment_to_credit_limit": 0.0,
+          "target": 0,
+          "probability": 0.5098518212416572,
+          "prediction": 1
+        }
+      ],
+      "controls": [
+        {
+          "id": 1,
+          "actual": 0,
+          "probability": 0.0006042518165490551,
+          "passed": false
+        },
+        {
+          "id": 2,
+          "actual": 0,
+          "probability": 0.1190549424786355,
+          "passed": true
+        },
+        {
+          "id": 3,
+          "actual": 1,
+          "probability": 0.5098518212416574,
+          "passed": false
+        },
+        {
+          "id": 4,
+          "actual": 0,
+          "probability": 0.08634982042101899,
+          "passed": true
+        },
+        {
+          "id": 5,
+          "actual": 0,
+          "probability": 0.01980985840531707,
+          "passed": true
+        },
+        {
+          "id": 6,
+          "actual": 1,
+          "probability": 0.6567044104841808,
+          "passed": true
+        },
+        {
+          "id": 7,
+          "actual": 1,
+          "probability": 0.4500874437434449,
+          "passed": true
+        },
+        {
+          "id": 8,
+          "actual": 1,
+          "probability": 0.5223167595218987,
+          "passed": true
+        },
+        {
+          "id": 9,
+          "actual": 0,
+          "probability": 0.07499676139237248,
+          "passed": true
+        },
+        {
+          "id": 10,
+          "actual": 0,
+          "probability": 6.198977044884022e-06,
+          "passed": true
+        },
+        {
+          "id": 11,
+          "actual": 0,
+          "probability": 0.002396879459416151,
+          "passed": true
+        },
+        {
+          "id": 12,
+          "actual": 422,
+          "probability": null,
+          "passed": true
+        },
+        {
+          "id": 13,
+          "actual": 422,
+          "probability": null,
+          "passed": true
+        },
+        {
+          "id": 14,
+          "actual": 422,
+          "probability": null,
+          "passed": true
+        },
+        {
+          "id": 15,
+          "actual": 422,
+          "probability": null,
+          "passed": true
+        }
+      ],
+      "tags": {
+        "commit": "edb1532e2480dfa6d5096b7765fe4c863feb1fe3",
+        "dirty": "false",
+        "dataset": "d7ff010420ff1933aa42bd1b89f4359906e2856d78b597b528145374886478a5",
+        "eval_sha": "3235ade456b3e1cdc6c82a230b7cad12acbec714f09265ed39f1f03bf55cd03c",
+        "data_version": "d7ff010420ff",
+        "eval_version": "v1",
+        "features": "v1",
+        "python": "3.12.9",
+        "execution": "dag-4",
+        "command": "airflow collection_scoring repeat",
+        "mode": "best"
+      },
+      "params": {
+        "numpy": "1.26.4",
+        "pandas": "2.2.3",
+        "scikit-learn": "1.5.2",
+        "catboost": "1.2.8",
+        "mlflow": "2.22.1",
+        "pydantic": "2.10.6",
+        "seed": 42,
+        "threshold": 0.3359797098998588,
+        "preprocessing": "StandardScaler",
+        "algorithm": "LogisticRegression",
+        "C": 1.0,
+        "class_weight": null,
+        "dual": false,
+        "fit_intercept": true,
+        "intercept_scaling": 1,
+        "l1_ratio": null,
+        "max_iter": 500,
+        "multi_class": "deprecated",
+        "n_jobs": null,
+        "penalty": "l2",
+        "random_state": 42,
+        "solver": "lbfgs",
+        "tol": 0.0001,
+        "verbose": 0,
+        "warm_start": false
+      }
+    },
+    "candidate": {
+      "run": "5e28a21afe9647ca8d8d4e5765ece29a",
+      "validation": {
+        "auc": 0.9119178730720354,
+        "gini": 0.8238357461440708,
+        "ap": 0.6739101613054013,
+        "precision": 0.6091954022988506,
+        "recall": 0.7910447761194029,
+        "f1": 0.6883116883116883,
+        "matrix": [
+          [
+            565,
+            34
+          ],
+          [
+            14,
+            53
+          ]
+        ],
+        "threshold": 0.2476743820717661
+      },
+      "test": {
+        "auc": 0.9380559639199662,
+        "gini": 0.8761119278399323,
+        "ap": 0.7334231133620677,
+        "precision": 0.675,
+        "recall": 0.8059701492537313,
+        "f1": 0.7346938775510204,
+        "matrix": [
+          [
+            573,
+            26
+          ],
+          [
+            13,
+            54
+          ]
+        ],
+        "threshold": 0.2476743820717661
+      },
+      "errors": [
+        {
+          "sample_id": 8033,
+          "credit_limit": 50000,
+          "current_delinquency": 2,
+          "max_delinquency": 2,
+          "months_in_delinquency": 4,
+          "current_bill_amount": 51631,
+          "mean_bill_amount": 48510.2,
+          "bill_amount_change": 751,
+          "last_payment_amount": 5160,
+          "mean_payment_amount": 2684.2,
+          "months_without_payment": 1,
+          "credit_utilization": 1.03262,
+          "payment_to_credit_limit": 0.1032,
+          "target": 1,
+          "probability": 0.0055894515988908645,
+          "prediction": 0
+        },
+        {
+          "sample_id": 8633,
+          "credit_limit": 100000,
+          "current_delinquency": 3,
+          "max_delinquency": 3,
+          "months_in_delinquency": 2,
+          "current_bill_amount": 8031,
+          "mean_bill_amount": 4598.4,
+          "bill_amount_change": 2241,
+          "last_payment_amount": 0,
+          "mean_payment_amount": 542.4,
+          "months_without_payment": 4,
+          "credit_utilization": 0.08031,
+          "payment_to_credit_limit": 0.0,
+          "target": 0,
+          "probability": 0.3240212583947183,
+          "prediction": 1
+        }
+      ],
+      "controls": [
+        {
+          "id": 1,
+          "actual": 0,
+          "probability": 0.0055894515988908645,
+          "passed": false
+        },
+        {
+          "id": 2,
+          "actual": 0,
+          "probability": 0.04253465319256794,
+          "passed": true
+        },
+        {
+          "id": 3,
+          "actual": 1,
+          "probability": 0.3240212583947183,
+          "passed": false
+        },
+        {
+          "id": 4,
+          "actual": 0,
+          "probability": 0.016215063975029465,
+          "passed": true
+        },
+        {
+          "id": 5,
+          "actual": 0,
+          "probability": 0.015700287840288193,
+          "passed": true
+        },
+        {
+          "id": 6,
+          "actual": 1,
+          "probability": 0.9463403608660984,
+          "passed": true
+        },
+        {
+          "id": 7,
+          "actual": 1,
+          "probability": 0.7649197030366217,
+          "passed": true
+        },
+        {
+          "id": 8,
+          "actual": 1,
+          "probability": 0.8532927866769989,
+          "passed": true
+        },
+        {
+          "id": 9,
+          "actual": 0,
+          "probability": 0.10435541317545136,
+          "passed": true
+        },
+        {
+          "id": 10,
+          "actual": 0,
+          "probability": 0.005380844105612344,
+          "passed": true
+        },
+        {
+          "id": 11,
+          "actual": 0,
+          "probability": 0.008008654708336903,
+          "passed": true
+        },
+        {
+          "id": 12,
+          "actual": 422,
+          "probability": null,
+          "passed": true
+        },
+        {
+          "id": 13,
+          "actual": 422,
+          "probability": null,
+          "passed": true
+        },
+        {
+          "id": 14,
+          "actual": 422,
+          "probability": null,
+          "passed": true
+        },
+        {
+          "id": 15,
+          "actual": 422,
+          "probability": null,
+          "passed": true
+        }
+      ],
+      "tags": {
+        "commit": "edb1532e2480dfa6d5096b7765fe4c863feb1fe3",
+        "dirty": "false",
+        "dataset": "d7ff010420ff1933aa42bd1b89f4359906e2856d78b597b528145374886478a5",
+        "eval_sha": "3235ade456b3e1cdc6c82a230b7cad12acbec714f09265ed39f1f03bf55cd03c",
+        "data_version": "d7ff010420ff",
+        "eval_version": "v1",
+        "features": "v1",
+        "python": "3.12.9",
+        "execution": "dag-4",
+        "command": "airflow collection_scoring repeat",
+        "mode": "best"
+      },
+      "params": {
+        "numpy": "1.26.4",
+        "pandas": "2.2.3",
+        "scikit-learn": "1.5.2",
+        "catboost": "1.2.8",
+        "mlflow": "2.22.1",
+        "pydantic": "2.10.6",
+        "seed": 42,
+        "threshold": 0.2476743820717661,
+        "preprocessing": "raw",
+        "algorithm": "CatBoostClassifier",
+        "iterations": 200,
+        "learning_rate": 0.05,
+        "depth": 5,
+        "thread_count": 2,
+        "random_seed": 42,
+        "verbose": false,
+        "allow_writing_files": false
+      }
+    }
+  }
+}

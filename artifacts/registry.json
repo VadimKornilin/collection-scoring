@@ -1,0 +1,124 @@
+{
+  "initial": {
+    "aliases": [
+      {
+        "alias": "champion",
+        "version": "1"
+      }
+    ],
+    "current": [
+      {
+        "name": "collection_scoring",
+        "version": "1",
+        "creation_timestamp": 1797790318656,
+        "last_updated_timestamp": 1797790318656,
+        "current_stage": "None",
+        "description": "",
+        "source": "mlflow-artifacts:/1/7b3b89cc0f794ce0958624f7e46aba6f/artifacts/model",
+        "run_id": "7b3b89cc0f794ce0958624f7e46aba6f",
+        "status": "READY",
+        "run_link": ""
+      }
+    ],
+    "runs": {
+      "baseline": {
+        "id": "7b3b89cc0f794ce0958624f7e46aba6f",
+        "validation_auc": 0.8840355816908779
+      },
+      "candidate": {
+        "id": "dbdb86ed6b4749d2891d4f06db07276e",
+        "validation_auc": 0.9119178730720354
+      }
+    }
+  },
+  "blocked": {
+    "aliases": [
+      {
+        "alias": "champion",
+        "version": "1"
+      }
+    ],
+    "current": [
+      {
+        "name": "collection_scoring",
+        "version": "1",
+        "creation_timestamp": 1797790318656,
+        "last_updated_timestamp": 1797790318656,
+        "current_stage": "None",
+        "description": "",
+        "source": "mlflow-artifacts:/1/7b3b89cc0f794ce0958624f7e46aba6f/artifacts/model",
+        "run_id": "7b3b89cc0f794ce0958624f7e46aba6f",
+        "status": "READY",
+        "run_link": ""
+      }
+    ],
+    "runs": {
+      "dummy": {
+        "id": "460798ce7af34145afe7ccaaa1fcc620",
+        "validation_auc": 0.5
+      }
+    }
+  },
+  "repeat": {
+    "aliases": [
+      {
+        "alias": "champion",
+        "version": "2"
+      },
+      {
+        "alias": "previous",
+        "version": "1"
+      }
+    ],
+    "current": [
+      {
+        "name": "collection_scoring",
+        "version": "2",
+        "creation_timestamp": 1797790366429,
+        "last_updated_timestamp": 1797790366429,
+        "current_stage": "None",
+        "description": "",
+        "source": "mlflow-artifacts:/1/5e28a21afe9647ca8d8d4e5765ece29a/artifacts/model",
+        "run_id": "5e28a21afe9647ca8d8d4e5765ece29a",
+        "status": "READY",
+        "run_link": ""
+      }
+    ],
+    "runs": {
+      "baseline": {
+        "id": "24be61de45b542a7a7397b0b33c91b9f",
+        "validation_auc": 0.8840355816908779
+      },
+      "candidate": {
+        "id": "5e28a21afe9647ca8d8d4e5765ece29a",
+        "validation_auc": 0.9119178730720354
+      }
+    }
+  },
+  "after_restart": {
+    "aliases": [
+      {
+        "alias": "champion",
+        "version": "2"
+      },
+      {
+        "alias": "previous",
+        "version": "1"
+      }
+    ],
+    "current": [
+      {
+        "name": "collection_scoring",
+        "version": "2",
+        "creation_timestamp": 1797790366429,
+        "last_updated_timestamp": 1797790366429,
+        "current_stage": "None",
+        "description": "",
+        "source": "mlflow-artifacts:/1/5e28a21afe9647ca8d8d4e5765ece29a/artifacts/model",
+        "run_id": "5e28a21afe9647ca8d8d4e5765ece29a",
+        "status": "READY",
+        "run_link": ""
+      }
+    ]
+  }
+}
