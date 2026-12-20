@@ -1,0 +1,82 @@
+name: collection-scoring-final
+x-airflow: &airflow
+  image: collection-scoring-final-airflow:v1
+  build:
+    context: .
+    target: airflow
+  user: "50000:0"
+  environment:
+    AIRFLOW__CORE__EXECUTOR: LocalExecutor
+    AIRFLOW__CORE__PARALLELISM: 3
+    AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+    AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "false"
+    AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:${POSTGRES_PASSWORD}@postgres/airflow
+    AIRFLOW__WEBSERVER__SECRET_KEY: ${WEB_SECRET}
+    MLFLOW_TRACKING_URI: http://mlflow:5000
+    STATE: /opt/airflow/logs/scoring
+  volumes:
+    - ./dags:/opt/airflow/dags:ro
+    - ./.git:/project/.git:ro
+    - ./.gitignore:/project/.gitignore:ro
+    - ./dags:/project/dags:ro
+    - ./pipeline:/project/pipeline:ro
+    - ./app:/project/app:ro
+    - ./requirements.txt:/project/requirements.txt:ro
+    - ./data:/project/data:ro
+    - ./eval:/project/eval:ro
+    - logs:/opt/airflow/logs
+  depends_on:
+    airflow-init: {condition: service_completed_successfully}
+    mlflow: {condition: service_healthy}
+services:
+  postgres:
+    image: postgres:16.8
+    environment:
+      POSTGRES_USER: airflow
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes: ["pg:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "airflow"]
+      interval: 5s
+      retries: 20
+  mlflow:
+    image: collection-scoring-final:v1
+    build: .
+    command: mlflow server --host 0.0.0.0 --workers 2 --backend-store-uri sqlite:////store/ml.db --artifacts-destination /store/artifacts
+    ports: ["127.0.0.1:5000:5000"]
+    volumes: ["registry:/store"]
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request as u; u.urlopen('http://localhost:5000/health')"]
+      interval: 5s
+      retries: 30
+  airflow-init:
+    <<: *airflow
+    depends_on:
+      postgres: {condition: service_healthy}
+    command:
+      - bash
+      - -ec
+      - |
+        airflow db migrate
+        airflow users create -u admin -p "${ADMIN_PASSWORD}" -f Local -l Admin -r Admin -e admin@example.org
+  airflow-webserver:
+    <<: *airflow
+    command: webserver
+    ports: ["127.0.0.1:8080:8080"]
+  airflow-scheduler:
+    <<: *airflow
+    command: scheduler
+  api:
+    image: collection-scoring-final:v1
+    environment:
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      MODEL_ALIAS: ${MODEL_ALIAS:-champion}
+    ports: ["127.0.0.1:8000:8000"]
+    cpus: 2
+    mem_limit: 2g
+    depends_on:
+      mlflow: {condition: service_healthy}
+volumes:
+  registry:
+  logs:
+  pg:
