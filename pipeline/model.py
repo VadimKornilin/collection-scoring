@@ -1,9 +1,11 @@
 import hashlib
+import json
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 from catboost import CatBoostClassifier
+from pydantic import ValidationError
 from sklearn import metrics
 from sklearn.dummy import DummyClassifier
 from sklearn.linear_model import LogisticRegression
@@ -11,7 +13,7 @@ from sklearn.model_selection import train_test_split
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
-from app.schema import COLUMNS
+from app.schema import COLUMNS, Features
 
 DATA = Path("data/collection_scoring.csv")
 EVAL = Path("eval/v1.jsonl")
@@ -105,3 +107,50 @@ def score(model, df, threshold=None):
     )
     errors = df.assign(probability=p, prediction=pred).loc[y != pred]
     return report, errors.groupby("prediction").head(1).to_dict("records")
+
+
+def check_eval(train, test):
+    cases = [json.loads(line) for line in EVAL.read_text().splitlines()]
+    held = test.set_index("sample_id")
+    for case in cases:
+        if case["category"] != "ordinary":
+            continue
+        key = case["sample_id"]
+        if (
+            key in train.sample_id.values
+            or key not in held.index
+            or (
+                held.loc[key, "target"] != case["expected"]
+                or held.loc[key, COLUMNS].to_dict() != case["input"]
+            )
+        ):
+            raise ValueError(
+                "Eval incompatible with split. Run python -m pipeline.make_eval and commit new eval hash"
+            )
+    return cases
+
+
+def controls(model, threshold, cases):
+    results = []
+    for case in cases:
+        try:
+            row = Features.model_validate(case["input"]).model_dump()
+        except ValidationError:
+            actual = 422
+            probability = None
+        else:
+            probability = float(model.predict_proba(pd.DataFrame([row]))[0, 1])
+            actual = int(probability >= threshold)
+        passed = (
+            probability is not None
+            if case["expected"] == "valid"
+            else actual == case["expected"]
+        )
+        results.append(
+            dict(id=case["id"], actual=actual, probability=probability, passed=passed)
+        )
+    return results
+
+
+def gate(auc):
+    return MIN_AUC <= auc <= 1
