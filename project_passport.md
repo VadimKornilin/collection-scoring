@@ -6,7 +6,7 @@
 
 ## 2. Воспроизводимость
 
-Целевой репозиторий — https://github.com/VadimKornilin/collection-scoring. Контрольный Git-коммит `edb1532e2480dfa6d5096b7765fe4c863feb1fe3`, dirty=false. Проверка локально через `git show edb1532`. [Инструкции](README.md), [зависимости](requirements.txt), [подготовка](data/prepare_dataset.py).
+[Репозиторий](https://github.com/VadimKornilin/collection-scoring) · [Код контрольного эксперимента](https://github.com/VadimKornilin/collection-scoring/commit/7367594bb9b195aca7080b786837ff1b2dedfe39). В MLflow тег `published_commit` указывает на опубликованную версию. Тег `commit` содержит локальный SHA `edb1532e2480dfa6d5096b7765fe4c863feb1fe3`, dirty=false. Код, данные и конфигурация совпадают. [Инструкции](README.md), [зависимости](requirements.txt), [подготовка](data/prepare_dataset.py).
 
 Python 3.12.9 в Airflow 2.10.5, MLflow 2.22.1, pandas 2.2.3, NumPy 1.26.4, scikit-learn 1.5.2, CatBoost 1.2.8. [Признаки v1](app/schema.py), 12 числовых полей без ID и цели. Восстановление из UCI дало побайтное совпадение. Разбиение 3106/666/666 без пересечений, seed 42. Стандартизация обучается на train.
 
@@ -51,7 +51,7 @@ Python 3.12.9 в Airflow 2.10.5, MLflow 2.22.1, pandas 2.2.3, NumPy 1.26.4, scik
 
 ## 6. Сервис и проверки
 
-Образ `collection-scoring-final:v1`. GET /health, GET /version, POST /predict. [9 тестов](tests/test_system.py) и [проверка контейнера](smoke.py) на 15 входах прошли локально. [GitHub Actions](.github/workflows/ci.yml) настроен на push и pull request. Проверка запуска на GitHub требует публикации.
+Образ `collection-scoring-final:v1`. GET /health, GET /version, POST /predict. [9 тестов](tests/test_system.py) и [проверка контейнера](smoke.py) на 15 входах прошли локально. [GitHub Actions](.github/workflows/ci.yml) настроен на push и pull request. [Запуск для контрольной версии](https://github.com/VadimKornilin/collection-scoring/actions/runs/50663130461).
 
 ## 7. Эксплуатация
 
