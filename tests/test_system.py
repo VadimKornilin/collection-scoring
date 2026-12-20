@@ -134,3 +134,11 @@ def test_reference_data():
     assert len(run.check_eval(train, test)) == 15
     with pytest.raises(ValueError, match="Eval incompatible"):
         run.check_eval(test, train)
+
+
+def test_monitor_without_predictions():
+    from monitor import summarize
+
+    assert summarize([])["error_rate"] is None
+    result = summarize([dict(status=422, latency_ms=1, input_bytes=2)])
+    assert result["mean_inference_ms"] is None and result["error_rate"] == 1
