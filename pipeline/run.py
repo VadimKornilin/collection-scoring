@@ -48,7 +48,7 @@ def provenance():
             "requirements.txt",
         )
     )
-    return dict(commit=commit, dirty=dirty, dataset=digest(DATA), eval_sha=digest(EVAL))
+    return dict(commit=commit, dirty=str(dirty).lower(), dataset=digest(DATA), eval_sha=digest(EVAL))
 
 
 def evaluate(models, val, test, cases, directory, tags, baseline):
