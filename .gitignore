@@ -1,0 +1,9 @@
+.venv/
+.env
+*.docx
+__pycache__/
+.pytest_cache/
+state/
+mlruns/
+*.db
+*.pkl
